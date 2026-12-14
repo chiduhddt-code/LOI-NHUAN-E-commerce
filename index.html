@@ -70,7 +70,6 @@
       transition: background 0.4s ease, color 0.3s ease;
     }
 
-    /* Hiệu ứng Liquid Glass đặc trưng */
     .liquid-glass {
       background: var(--glass-bg);
       backdrop-filter: blur(24px) saturate(185%);
@@ -106,7 +105,6 @@
       box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
-    /* Segmented Control iOS */
     .segmented-wrap {
       background: var(--pill-bg);
       backdrop-filter: blur(20px);
@@ -127,7 +125,6 @@
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.25);
     }
 
-    /* Liquid Drop Icon */
     .liquid-orb {
       background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(186,230,253,0.5) 50%, rgba(233,213,255,0.65) 100%);
       border: 1px solid rgba(255,255,255,0.9);
@@ -139,7 +136,6 @@
       box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25), inset 0 1px 2px rgba(255,255,255,0.4);
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
@@ -151,7 +147,6 @@
     
     <!-- TOP HEADER BAR -->
     <header class="liquid-glass rounded-[28px] px-4 sm:px-6 py-3.5 mb-6 flex flex-wrap items-center justify-between gap-4">
-      <!-- Brand -->
       <div class="flex items-center gap-3">
         <div class="liquid-orb w-10 h-10 rounded-2xl flex items-center justify-center shrink-0">
           <svg class="w-5 h-5 text-sky-600 dark:text-sky-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -164,7 +159,6 @@
         </div>
       </div>
 
-      <!-- 2 TABS SEGMENTED CONTROL -->
       <div class="segmented-wrap p-1.5 rounded-full flex items-center gap-1 order-3 sm:order-2 w-full sm:w-auto justify-center">
         <button onclick="switchTab('overview')" id="tab-btn-overview" class="tab-btn active flex-1 sm:flex-initial px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer">
           Tổng Quan
@@ -174,9 +168,7 @@
         </button>
       </div>
 
-      <!-- RIGHT ACTIONS: THEME TOGGLE & GOOGLE SHEETS -->
       <div class="flex items-center gap-2.5 order-2 sm:order-3">
-        <!-- Google Sheets Sync Button -->
         <button onclick="openSheetModal()" title="Kết nối Google Sheets" class="liquid-glass px-3.5 py-2 rounded-full flex items-center gap-2 text-xs font-semibold hover:scale-[1.02] active:scale-95 transition cursor-pointer">
           <span id="sheet-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span class="hidden md:inline">Google Sheets</span>
@@ -185,7 +177,6 @@
           </svg>
         </button>
 
-        <!-- Light / Dark Mode Switch -->
         <button onclick="toggleTheme()" aria-label="Đổi giao diện Sáng / Tối" class="segmented-wrap p-1 rounded-full flex items-center gap-1 cursor-pointer">
           <span id="theme-sun" class="w-8 h-8 rounded-full flex items-center justify-center bg-white text-amber-500 shadow-sm transition-all">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
@@ -197,17 +188,12 @@
       </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- TAB 1: TỔNG QUAN                                                      -->
-    <!-- ===================================================================== -->
+    <!-- TAB 1: TỔNG QUAN -->
     <main id="view-overview" class="space-y-6">
-      
-      <!-- Thanh chọn Mã Sản Phẩm -->
       <div class="liquid-glass rounded-[24px] p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3 flex-wrap">
           <span class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">Chọn Mã SP:</span>
-          <select id="overview-product-select" onchange="selectProductFromDropdown(this.value)" class="liquid-input rounded-xl px-3.5 py-2 text-sm font-bold min-w-[200px] cursor-pointer">
-          </select>
+          <select id="overview-product-select" onchange="selectProductFromDropdown(this.value)" class="liquid-input rounded-xl px-3.5 py-2 text-sm font-bold min-w-[200px] cursor-pointer"></select>
           <div id="quick-product-pills" class="flex items-center gap-1.5 flex-wrap"></div>
         </div>
         <button onclick="openEditModal(currentSelectedId)" class="liquid-glass px-4 py-2 rounded-xl text-xs font-bold text-sky-600 dark:text-sky-300 hover:scale-[1.02] transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
@@ -216,10 +202,7 @@
         </button>
       </div>
 
-      <!-- 4 THẺ KPI TỔNG QUAN -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        
-        <!-- Card 1: Mã SP & Giá -->
         <div class="liquid-glass liquid-card-hover rounded-[24px] p-5 flex flex-col justify-between">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -227,9 +210,7 @@
               <h2 id="ov-code" class="text-xl font-extrabold tracking-tight mt-0.5">SP-01</h2>
               <p id="ov-name" class="text-xs text-[var(--text-secondary)] mt-0.5 line-clamp-1">Sản phẩm mẫu</p>
             </div>
-            <span id="ov-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25">
-              Có Lãi
-            </span>
+            <span id="ov-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25">Có Lãi</span>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-400/20 flex items-center justify-between text-xs">
             <span class="text-[var(--text-muted)]">Bán: <strong id="ov-sell" class="text-[var(--text-primary)]">0 đ</strong></span>
@@ -237,7 +218,6 @@
           </div>
         </div>
 
-        <!-- Card 2: CPA Hiện Tại vs CPA Tối Đa -->
         <div class="liquid-glass liquid-card-hover rounded-[24px] p-5 flex flex-col justify-between">
           <p class="text-xs font-semibold text-[var(--text-muted)]">CPA Hiện Tại vs CPA Tối Đa</p>
           <div class="flex items-baseline justify-between mt-2">
@@ -258,7 +238,6 @@
           </div>
         </div>
 
-        <!-- Card 3: Lợi Nhuận / Đơn Hàng -->
         <div class="liquid-glass liquid-card-hover rounded-[24px] p-5 flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <p class="text-xs font-semibold text-[var(--text-muted)]">Lãi Ròng / Đơn (Sau Hoàn & VAT)</p>
@@ -272,7 +251,6 @@
           </div>
         </div>
 
-        <!-- Card 4: Tỉ Lệ Hoàn, Ship & VAT -->
         <div class="liquid-glass liquid-card-hover rounded-[24px] p-5 flex flex-col justify-between">
           <p class="text-xs font-semibold text-[var(--text-muted)]">Hoàn, Ship & Thuế VAT</p>
           <div class="grid grid-cols-3 gap-2 my-2 text-center">
@@ -294,10 +272,8 @@
             <span id="ov-target-orders" class="font-extrabold text-violet-600 dark:text-violet-300">100 đơn</span>
           </div>
         </div>
-
       </div>
 
-      <!-- TIÊU ĐỀ CÁC MỐC LỢI NHUẬN -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
         <div class="flex items-center gap-3">
           <div class="liquid-orb w-8 h-8 rounded-xl flex items-center justify-center">
@@ -305,29 +281,20 @@
           </div>
           <div>
             <h3 class="text-base font-bold">Cột Mốc Lợi Nhuận Theo Số Đơn</h3>
-            <p id="ov-milestone-sub" class="text-xs text-[var(--text-muted)]">Đơn OK mất Giá nhập + CPA + Ship 1 chiều + VAT (Giá bán × %VAT) • Đơn hoàn mất CPA + Ship 1 chiều</p>
+            <p id="ov-milestone-sub" class="text-xs text-[var(--text-muted)]">Giá bán đã gộp VAT • Đơn OK mất Giá nhập + CPA + Ship 1 chiều + VAT tách • Đơn hoàn mất CPA + Ship 1 chiều</p>
           </div>
         </div>
-        <!-- Thẻ tóm tắt riêng cho Số Đơn Target -->
         <div id="target-summary-pill" class="liquid-glass px-4 py-2 rounded-2xl text-xs font-bold flex items-center gap-2 border-violet-400/40">
           <span class="text-violet-600 dark:text-violet-300">🎯 Lãi mốc Target (<span id="target-pill-orders">100</span> đơn):</span>
           <span id="target-pill-profit" class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">0 đ</span>
         </div>
       </div>
 
-      <!-- LƯỚI 6 CỘT MỐC: 1, 10, 50, 100, 500, 1000 ĐƠN -->
-      <div id="milestones-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Render tự động bằng JS -->
-      </div>
-
+      <div id="milestones-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- TAB 2: NHẬP SỐ LIỆU & QUẢN LÝ DANH SÁCH MÃ                            -->
-    <!-- ===================================================================== -->
+    <!-- TAB 2: NHẬP SỐ LIỆU -->
     <section id="view-manage" class="hidden space-y-5">
-      
-      <!-- Thanh công cụ Thêm Mã Mới -->
       <div class="liquid-glass rounded-[26px] p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div>
           <h2 class="text-lg font-extrabold">Danh Sách Mã Sản Phẩm</h2>
@@ -343,22 +310,13 @@
         </div>
       </div>
 
-      <!-- Danh sách thẻ các mã sản phẩm -->
-      <div id="product-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Render tự động bằng JS -->
-      </div>
-
+      <div id="product-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
-
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL HỘP THOẠI: NHẬP THÔNG TIN SẢN PHẨM & CHI PHÍ                    -->
-  <!-- ===================================================================== -->
+  <!-- MODAL NHẬP THÔNG TIN -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-md">
     <div class="liquid-glass-strong w-full max-w-4xl rounded-[30px] p-5 sm:p-7 max-h-[92vh] overflow-y-auto relative">
-      
-      <!-- Header Modal -->
       <div class="flex items-center justify-between pb-4 border-b border-slate-400/20">
         <div class="flex items-center gap-3">
           <div class="liquid-orb w-10 h-10 rounded-2xl flex items-center justify-center">
@@ -374,13 +332,9 @@
         </button>
       </div>
 
-      <!-- Body Modal: 2 Cột (Trái: Form nhập 9 chỉ số, Phải: Live Preview 6 mốc) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
-        
-        <!-- Cột Trái: Form nhập -->
         <div class="lg:col-span-7 space-y-3.5">
           <input type="hidden" id="form-id" />
-          
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label class="block text-xs font-bold text-[var(--text-secondary)] mb-1">Mã Sản Phẩm *</label>
@@ -398,7 +352,7 @@
               <input type="number" id="form-cost" oninput="updateModalLivePreview()" placeholder="75000" class="liquid-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-[var(--text-secondary)] mb-1">Giá Bán (đ)</label>
+              <label class="block text-xs font-bold text-[var(--text-secondary)] mb-1">Giá Bán đã gồm VAT (đ)</label>
               <input type="number" id="form-sell" oninput="updateModalLivePreview()" placeholder="249000" class="liquid-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
             </div>
           </div>
@@ -435,7 +389,6 @@
           </div>
         </div>
 
-        <!-- Cột Phải: Dự Phóng Lợi Nhuận Trực Tiếp -->
         <div class="lg:col-span-5 liquid-glass rounded-2xl p-4 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -454,35 +407,24 @@
               </div>
             </div>
 
-            <div id="preview-milestones-list" class="space-y-2">
-              <!-- Render 6 mốc preview -->
-            </div>
+            <div id="preview-milestones-list" class="space-y-2"></div>
           </div>
 
           <p class="text-[11px] text-[var(--text-muted)] mt-3 leading-relaxed">
-            * Đơn OK: mất Giá nhập + CPA + Ship 1 chiều + VAT (Giá bán × %VAT). Đơn hoàn: mất CPA + Ship 1 chiều (hoàn về free).
+            * Giá bán gộp VAT: VAT = Giá bán - Giá bán / (1 + %VAT). Đơn OK mất Giá nhập + CPA + Ship 1 chiều + VAT. Đơn hoàn mất CPA + Ship 1 chiều.
           </p>
         </div>
-
       </div>
 
-      <!-- Footer Buttons -->
       <div class="flex flex-wrap items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-400/20">
         <button onclick="closeProductModal()" class="liquid-glass px-5 py-2.5 rounded-2xl text-sm font-semibold cursor-pointer">Hủy</button>
-        <button onclick="saveProductFromModal(true)" class="liquid-glass px-5 py-2.5 rounded-2xl text-sm font-bold text-sky-600 dark:text-sky-300 cursor-pointer">
-          Lưu & Thêm Mã Khác
-        </button>
-        <button onclick="saveProductFromModal(false)" class="px-6 py-2.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-500 shadow-lg shadow-sky-500/25 hover:opacity-95 transition cursor-pointer">
-          Lưu Chỉ Số
-        </button>
+        <button onclick="saveProductFromModal(true)" class="liquid-glass px-5 py-2.5 rounded-2xl text-sm font-bold text-sky-600 dark:text-sky-300 cursor-pointer">Lưu & Thêm Mã Khác</button>
+        <button onclick="saveProductFromModal(false)" class="px-6 py-2.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-500 shadow-lg shadow-sky-500/25 hover:opacity-95 transition cursor-pointer">Lưu Chỉ Số</button>
       </div>
-
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL KẾT NỐI GOOGLE SHEETS                                           -->
-  <!-- ===================================================================== -->
+  <!-- MODAL GOOGLE SHEETS -->
   <div id="sheet-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-md">
     <div class="liquid-glass-strong w-full max-w-lg rounded-[28px] p-6 relative">
       <div class="flex items-center justify-between pb-3 border-b border-slate-400/20">
@@ -500,18 +442,13 @@
         </div>
         <div id="gsheet-feedback" class="hidden rounded-xl p-3 font-semibold"></div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-          <button onclick="pullFromGoogleSheets()" class="liquid-glass px-4 py-2.5 rounded-xl font-bold text-sky-600 dark:text-sky-300 cursor-pointer">
-            ↓ Tải dữ liệu từ Sheet về
-          </button>
-          <button onclick="saveSheetUrlAndSync()" class="px-5 py-2.5 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md cursor-pointer">
-            Lưu URL & Đồng Bộ Ngay
-          </button>
+          <button onclick="pullFromGoogleSheets()" class="liquid-glass px-4 py-2.5 rounded-xl font-bold text-sky-600 dark:text-sky-300 cursor-pointer">↓ Tải dữ liệu từ Sheet về</button>
+          <button onclick="saveSheetUrlAndSync()" class="px-5 py-2.5 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md cursor-pointer">Lưu URL & Đồng Bộ Ngay</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast thông báo -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden liquid-glass-strong px-4 py-3 rounded-2xl text-xs font-bold shadow-xl"></div>
 
   <script>
@@ -574,9 +511,7 @@
       return sign + Math.round(abs) + ' đ';
     }
 
-    // CÔNG THỨC TÁCH BẠCH ĐƠN THÀNH CÔNG & ĐƠN HOÀN:
-    // - Đơn OK: mất Giá nhập + CPA hiện tại + Phí ship (1 chiều) + VAT (Giá bán * %VAT)
-    // - Đơn hoàn: mất CPA hiện tại + Phí ship (1 chiều, hoàn về free)
+    // Giá bán đã gộp VAT -> tách VAT bằng chia (1 + vatRate)
     function calculateMetrics(p) {
       const sell = Number(p.sellPrice) || 0;
       const cost = Number(p.costPrice) || 0;
@@ -587,7 +522,8 @@
       const targetOrders = Math.max(Number(p.targetOrders) || 1, 1);
 
       const successRate = 1 - retRate;
-      const vatPerSuccessOrder = sell * vatRate;
+      const revenueExVatPerSuccess = vatRate > 0 ? sell / (1 + vatRate) : sell;
+      const vatPerSuccessOrder = sell - revenueExVatPerSuccess;
 
       const profitPerSuccessOrder = sell - cost - currentCpa - ship - vatPerSuccessOrder;
       const lossPerReturnOrder = -(currentCpa + ship);
@@ -623,83 +559,52 @@
       initTheme();
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        try {
-          products = JSON.parse(saved);
-        } catch (e) {
-          products = [...defaultProducts];
-        }
+        try { products = JSON.parse(saved); } catch (e) { products = [...defaultProducts]; }
       } else {
         products = [...defaultProducts];
         saveToLocal();
       }
-
-      if (products.length > 0) {
-        currentSelectedId = products[0].id;
-      }
-
+      if (products.length > 0) currentSelectedId = products[0].id;
       updateSheetStatusDot();
       renderAll();
-
       const sheetUrl = localStorage.getItem(GSHEET_URL_KEY);
-      if (sheetUrl) {
-        pullFromGoogleSheets(true);
-      }
+      if (sheetUrl) pullFromGoogleSheets(true);
     }
 
-    function saveToLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-    }
+    function saveToLocal() { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); }
 
     function switchTab(tab) {
       const ovView = document.getElementById('view-overview');
       const mgView = document.getElementById('view-manage');
       const ovBtn = document.getElementById('tab-btn-overview');
       const mgBtn = document.getElementById('tab-btn-manage');
-
       if (tab === 'overview') {
-        ovView.classList.remove('hidden');
-        mgView.classList.add('hidden');
-        ovBtn.classList.add('active');
-        ovBtn.classList.remove('text-[var(--text-secondary)]');
-        mgBtn.classList.remove('active');
-        mgBtn.classList.add('text-[var(--text-secondary)]');
+        ovView.classList.remove('hidden'); mgView.classList.add('hidden');
+        ovBtn.classList.add('active'); ovBtn.classList.remove('text-[var(--text-secondary)]');
+        mgBtn.classList.remove('active'); mgBtn.classList.add('text-[var(--text-secondary)]');
         renderOverview();
       } else {
-        ovView.classList.add('hidden');
-        mgView.classList.remove('hidden');
-        mgBtn.classList.add('active');
-        mgBtn.classList.remove('text-[var(--text-secondary)]');
-        ovBtn.classList.remove('active');
-        ovBtn.classList.add('text-[var(--text-secondary)]');
+        ovView.classList.add('hidden'); mgView.classList.remove('hidden');
+        mgBtn.classList.add('active'); mgBtn.classList.remove('text-[var(--text-secondary)]');
+        ovBtn.classList.remove('active'); ovBtn.classList.add('text-[var(--text-secondary)]');
         renderManageList();
       }
     }
 
-    function initTheme() {
-      const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
-      applyTheme(savedTheme);
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.contains('dark');
-      applyTheme(isDark ? 'light' : 'dark');
-    }
-
+    function initTheme() { applyTheme(localStorage.getItem(THEME_KEY) || 'light'); }
+    function toggleTheme() { applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'); }
     function applyTheme(theme) {
       const html = document.documentElement;
       const sun = document.getElementById('theme-sun');
       const moon = document.getElementById('theme-moon');
       const metaColor = document.getElementById('meta-theme-color');
-
       if (theme === 'dark') {
-        html.classList.add('dark');
-        html.classList.remove('light');
+        html.classList.add('dark'); html.classList.remove('light');
         sun.className = 'w-8 h-8 rounded-full flex items-center justify-center text-slate-400 transition-all';
         moon.className = 'w-8 h-8 rounded-full flex items-center justify-center bg-sky-500/30 text-sky-300 shadow-sm transition-all';
         metaColor.setAttribute('content', '#070b14');
       } else {
-        html.classList.remove('dark');
-        html.classList.add('light');
+        html.classList.remove('dark'); html.classList.add('light');
         sun.className = 'w-8 h-8 rounded-full flex items-center justify-center bg-white text-amber-500 shadow-sm transition-all';
         moon.className = 'w-8 h-8 rounded-full flex items-center justify-center text-slate-400 transition-all';
         metaColor.setAttribute('content', '#f2f5fb');
@@ -707,37 +612,16 @@
       localStorage.setItem(THEME_KEY, theme);
     }
 
-    function renderAll() {
-      renderOverview();
-      renderManageList();
-    }
+    function renderAll() { renderOverview(); renderManageList(); }
 
     function renderOverview() {
       const select = document.getElementById('overview-product-select');
       const pillsWrap = document.getElementById('quick-product-pills');
+      if (products.length === 0) { select.innerHTML = '<option value="">Chưa có mã sản phẩm</option>'; pillsWrap.innerHTML = ''; return; }
+      if (!products.find(p => p.id === currentSelectedId)) currentSelectedId = products[0].id;
 
-      if (products.length === 0) {
-        select.innerHTML = '<option value="">Chưa có mã sản phẩm</option>';
-        pillsWrap.innerHTML = '';
-        return;
-      }
-
-      if (!products.find(p => p.id === currentSelectedId)) {
-        currentSelectedId = products[0].id;
-      }
-
-      select.innerHTML = products.map(p =>
-        `<option value="${p.id}" ${p.id === currentSelectedId ? 'selected' : ''}>${p.code}${p.name ? ' - ' + p.name : ''}</option>`
-      ).join('');
-
-      pillsWrap.innerHTML = products.slice(0, 5).map(p => {
-        const active = p.id === currentSelectedId;
-        return `<button onclick="selectProductFromDropdown('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-          active
-            ? 'bg-sky-500 text-white shadow-sm'
-            : 'liquid-glass text-[var(--text-secondary)] hover:scale-105'
-        }">${p.code}</button>`;
-      }).join('');
+      select.innerHTML = products.map(p => `<option value="${p.id}" ${p.id === currentSelectedId ? 'selected' : ''}>${p.code}${p.name ? ' - ' + p.name : ''}</option>`).join('');
+      pillsWrap.innerHTML = products.slice(0, 5).map(p => `<button onclick="selectProductFromDropdown('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${p.id === currentSelectedId ? 'bg-sky-500 text-white shadow-sm' : 'liquid-glass text-[var(--text-secondary)] hover:scale-105'}">${p.code}</button>`).join('');
 
       const product = products.find(p => p.id === currentSelectedId);
       const calc = calculateMetrics(product);
@@ -749,13 +633,10 @@
       document.getElementById('ov-cost').textContent = formatVND(product.costPrice);
 
       const badge = document.getElementById('ov-status-badge');
-      if (isProfit) {
-        badge.textContent = 'Đang Có Lãi';
-        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25';
-      } else {
-        badge.textContent = 'Đang Lỗ';
-        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/25';
-      }
+      badge.textContent = isProfit ? 'Đang Có Lãi' : 'Đang Lỗ';
+      badge.className = isProfit
+        ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25'
+        : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/25';
 
       document.getElementById('ov-cpa-curr').textContent = formatVND(product.currentCpa);
       document.getElementById('ov-cpa-max').textContent = formatVND(product.maxCpa);
@@ -777,7 +658,6 @@
       const netEl = document.getElementById('ov-net-profit');
       netEl.textContent = (isProfit ? '+' : '') + formatVND(calc.netProfitPerOrder);
       netEl.className = `text-2xl font-extrabold tracking-tight ${isProfit ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
-
       document.getElementById('ov-margin').textContent = `Biên lãi: ${calc.marginPercent.toFixed(1)}%`;
       document.getElementById('ov-breakeven-cpa').textContent = `CPA hòa vốn: ${formatShortVND(calc.breakevenCpa)}`;
 
@@ -791,28 +671,19 @@
       targetProfitEl.textContent = (calc.targetProfit >= 0 ? '+' : '') + formatVND(calc.targetProfit);
       targetProfitEl.className = `text-sm font-extrabold ${calc.targetProfit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
 
-      const grid = document.getElementById('milestones-grid');
-      grid.innerHTML = calc.milestones.map(m => {
+      document.getElementById('milestones-grid').innerHTML = calc.milestones.map(m => {
         const positive = m.profit >= 0;
         const isTargetMatch = Number(product.targetOrders) === m.orders;
         return `
           <div class="liquid-glass liquid-card-hover rounded-[24px] p-5 relative overflow-hidden ${isTargetMatch ? 'ring-2 ring-violet-400/70' : ''}">
             <div class="flex items-center justify-between mb-3">
               <div class="flex items-center gap-2">
-                <span class="px-3 py-1 rounded-full text-xs font-extrabold text-white bg-gradient-to-r ${m.badgeClass} shadow-sm">
-                  ${m.orders.toLocaleString('vi-VN')} Đơn
-                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold text-white bg-gradient-to-r ${m.badgeClass} shadow-sm">${m.orders.toLocaleString('vi-VN')} Đơn</span>
                 <span class="text-xs font-bold text-[var(--text-secondary)]">${m.label}</span>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-400/15 text-[var(--text-muted)]">
-                ${isTargetMatch ? '🎯 Mốc Target' : m.tag}
-              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-400/15 text-[var(--text-muted)]">${isTargetMatch ? '🎯 Mốc Target' : m.tag}</span>
             </div>
-            <div class="my-1">
-              <p class="text-2xl font-extrabold tracking-tight ${positive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
-                ${positive ? '+' : ''}${formatVND(m.profit)}
-              </p>
-            </div>
+            <p class="text-2xl font-extrabold tracking-tight ${positive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${positive ? '+' : ''}${formatVND(m.profit)}</p>
             <div class="mt-3 pt-2.5 border-t border-slate-400/15 flex items-center justify-between text-xs text-[var(--text-muted)]">
               <span>OK: <strong class="text-[var(--text-primary)]">${Number(m.okOrders.toFixed(1))}</strong> • Hoàn: <strong class="text-[var(--text-primary)]">${Number(m.rtOrders.toFixed(1))}</strong></span>
               <span>DT: <strong>${formatShortVND(m.revenue)}</strong></span>
@@ -822,23 +693,14 @@
       }).join('');
     }
 
-    function selectProductFromDropdown(id) {
-      currentSelectedId = id;
-      renderOverview();
-    }
+    function selectProductFromDropdown(id) { currentSelectedId = id; renderOverview(); }
 
     function renderManageList() {
       const container = document.getElementById('product-list-container');
       if (products.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full liquid-glass rounded-[24px] p-10 text-center">
-            <p class="text-sm font-bold">Chưa có mã sản phẩm nào</p>
-            <p class="text-xs text-[var(--text-muted)] mt-1">Nhập mã ở ô phía trên và bấm "Thêm Mã Mới" để bắt đầu.</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="col-span-full liquid-glass rounded-[24px] p-10 text-center"><p class="text-sm font-bold">Chưa có mã sản phẩm nào</p></div>`;
         return;
       }
-
       container.innerHTML = products.map(p => {
         const calc = calculateMetrics(p);
         const positive = calc.netProfitPerOrder >= 0;
@@ -847,45 +709,21 @@
             <div class="flex items-start justify-between gap-3">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 rounded-xl text-xs font-extrabold bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-400/30">
-                    ${p.code}
-                  </span>
-                  <span class="text-xs font-bold ${positive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
-                    ${positive ? '+' : ''}${formatVND(calc.netProfitPerOrder)} / đơn
-                  </span>
+                  <span class="px-3 py-1 rounded-xl text-xs font-extrabold bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-400/30">${p.code}</span>
+                  <span class="text-xs font-bold ${positive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${positive ? '+' : ''}${formatVND(calc.netProfitPerOrder)} / đơn</span>
                 </div>
                 <h3 class="text-sm font-bold mt-2">${p.name || 'Chưa nhập tên sản phẩm'}</h3>
               </div>
-
               <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="openEditModal('${p.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-500 hover:opacity-95 shadow-md shadow-sky-500/20 active:scale-95 transition cursor-pointer">
-                  Nhập Thông Tin
-                </button>
-                <button onclick="deleteProduct('${p.id}')" title="Xóa mã" class="w-8 h-8 rounded-xl liquid-glass text-rose-500 hover:bg-rose-500/15 flex items-center justify-center transition cursor-pointer">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                </button>
+                <button onclick="openEditModal('${p.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-500 hover:opacity-95 shadow-md shadow-sky-500/20 active:scale-95 transition cursor-pointer">Nhập Thông Tin</button>
+                <button onclick="deleteProduct('${p.id}')" title="Xóa mã" class="w-8 h-8 rounded-xl liquid-glass text-rose-500 hover:bg-rose-500/15 flex items-center justify-center transition cursor-pointer">✕</button>
               </div>
             </div>
-
             <div class="grid grid-cols-4 gap-2 pt-3 border-t border-slate-400/20 text-xs">
-              <div>
-                <span class="text-[10px] text-[var(--text-muted)] block">Bán / Nhập</span>
-                <strong class="font-bold">${formatShortVND(p.sellPrice)} / ${formatShortVND(p.costPrice)}</strong>
-              </div>
-              <div>
-                <span class="text-[10px] text-[var(--text-muted)] block">CPA HT / Max</span>
-                <strong class="font-bold">${formatShortVND(p.currentCpa)} / ${formatShortVND(p.maxCpa)}</strong>
-              </div>
-              <div>
-                <span class="text-[10px] text-[var(--text-muted)] block">Ship / Hoàn / VAT</span>
-                <strong class="font-bold">${formatShortVND(p.shipFee)} • ${p.returnRate}% • ${p.vatRate}%</strong>
-              </div>
-              <div class="text-right">
-                <span class="text-[10px] text-[var(--text-muted)] block">Lãi 100 đơn</span>
-                <strong class="font-extrabold ${positive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
-                  ${formatShortVND(calc.milestones[3].profit)}
-                </strong>
-              </div>
+              <div><span class="text-[10px] text-[var(--text-muted)] block">Bán / Nhập</span><strong class="font-bold">${formatShortVND(p.sellPrice)} / ${formatShortVND(p.costPrice)}</strong></div>
+              <div><span class="text-[10px] text-[var(--text-muted)] block">CPA HT / Max</span><strong class="font-bold">${formatShortVND(p.currentCpa)} / ${formatShortVND(p.maxCpa)}</strong></div>
+              <div><span class="text-[10px] text-[var(--text-muted)] block">Ship / Hoàn / VAT</span><strong class="font-bold">${formatShortVND(p.shipFee)} • ${p.returnRate}% • ${p.vatRate}%</strong></div>
+              <div class="text-right"><span class="text-[10px] text-[var(--text-muted)] block">Lãi 100 đơn</span><strong class="font-extrabold ${positive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${formatShortVND(calc.milestones[3].profit)}</strong></div>
             </div>
           </div>
         `;
@@ -894,35 +732,15 @@
 
     function handleAddNewProduct() {
       const input = document.getElementById('quick-new-code');
-      const rawCode = input.value.trim().toUpperCase();
-      const autoCode = rawCode || ('SP-' + String(products.length + 1).padStart(2, '0'));
-
-      const newProd = {
-        id: 'sp-' + Date.now(),
-        code: autoCode,
-        name: '',
-        costPrice: 0,
-        sellPrice: 0,
-        maxCpa: 0,
-        currentCpa: 0,
-        shipFee: 0,
-        returnRate: 0,
-        vatRate: 8,
-        targetOrders: 100
-      };
-
-      products.unshift(newProd);
-      currentSelectedId = newProd.id;
-      input.value = '';
-      saveToLocal();
-      renderAll();
-      openEditModal(newProd.id);
+      const autoCode = input.value.trim().toUpperCase() || ('SP-' + String(products.length + 1).padStart(2, '0'));
+      const newProd = { id: 'sp-' + Date.now(), code: autoCode, name: '', costPrice: 0, sellPrice: 0, maxCpa: 0, currentCpa: 0, shipFee: 0, returnRate: 0, vatRate: 8, targetOrders: 100 };
+      products.unshift(newProd); currentSelectedId = newProd.id; input.value = '';
+      saveToLocal(); renderAll(); openEditModal(newProd.id);
     }
 
     function openEditModal(id) {
       const p = products.find(item => item.id === id);
       if (!p) return;
-
       document.getElementById('form-id').value = p.id;
       document.getElementById('form-code').value = p.code;
       document.getElementById('form-name').value = p.name || '';
@@ -934,19 +752,11 @@
       document.getElementById('form-return').value = p.returnRate || '';
       document.getElementById('form-vat').value = p.vatRate ?? 8;
       document.getElementById('form-target').value = p.targetOrders || 100;
-
       updateModalLivePreview();
-
-      const modal = document.getElementById('product-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const modal = document.getElementById('product-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
-    function closeProductModal() {
-      const modal = document.getElementById('product-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+    function closeProductModal() { const modal = document.getElementById('product-modal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
 
     function getFormObject() {
       return {
@@ -965,26 +775,17 @@
     }
 
     function updateModalLivePreview() {
-      const draft = getFormObject();
-      const calc = calculateMetrics(draft);
+      const calc = calculateMetrics(getFormObject());
       const positive = calc.netProfitPerOrder >= 0;
-
       document.getElementById('preview-breakeven').textContent = 'CPA hòa vốn: ' + formatVND(calc.breakevenCpa);
-      
       const perOrderEl = document.getElementById('preview-per-order');
       perOrderEl.textContent = (positive ? '+' : '') + formatVND(calc.netProfitPerOrder);
       perOrderEl.className = `text-base font-extrabold ${positive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
-
-      const targetEl = document.getElementById('preview-target-profit');
-      targetEl.textContent = (calc.targetProfit >= 0 ? '+' : '') + formatShortVND(calc.targetProfit);
-
-      const list = document.getElementById('preview-milestones-list');
-      list.innerHTML = calc.milestones.map(m => `
+      document.getElementById('preview-target-profit').textContent = (calc.targetProfit >= 0 ? '+' : '') + formatShortVND(calc.targetProfit);
+      document.getElementById('preview-milestones-list').innerHTML = calc.milestones.map(m => `
         <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-400/10 text-xs">
           <span class="font-bold">${m.orders.toLocaleString('vi-VN')} Đơn</span>
-          <span class="font-extrabold ${m.profit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
-            ${m.profit >= 0 ? '+' : ''}${formatVND(m.profit)}
-          </span>
+          <span class="font-extrabold ${m.profit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${m.profit >= 0 ? '+' : ''}${formatVND(m.profit)}</span>
         </div>
       `).join('');
     }
@@ -992,146 +793,57 @@
     function saveProductFromModal(addAnother) {
       const updated = getFormObject();
       const idx = products.findIndex(p => p.id === updated.id);
-      if (idx !== -1) {
-        products[idx] = updated;
-      } else {
-        products.unshift(updated);
-      }
-
+      if (idx !== -1) products[idx] = updated; else products.unshift(updated);
       currentSelectedId = updated.id;
-      saveToLocal();
-      renderAll();
-      syncToGoogleSheets(true);
-
-      if (addAnother) {
-        closeProductModal();
-        handleAddNewProduct();
-        showToast('Đã lưu ' + updated.code + ' • Đang mở mã mới');
-      } else {
-        closeProductModal();
-        showToast('Đã lưu chỉ số cho mã ' + updated.code);
-      }
+      saveToLocal(); renderAll(); syncToGoogleSheets(true);
+      closeProductModal();
+      if (addAnother) { handleAddNewProduct(); showToast('Đã lưu ' + updated.code + ' • Đang mở mã mới'); }
+      else showToast('Đã lưu chỉ số cho mã ' + updated.code);
     }
 
     function deleteProduct(id) {
       if (!confirm('Bạn có chắc muốn xóa mã sản phẩm này?')) return;
       products = products.filter(p => p.id !== id);
-      saveToLocal();
-      renderAll();
-      syncToGoogleSheets(true);
-      showToast('Đã xóa mã sản phẩm');
+      saveToLocal(); renderAll(); syncToGoogleSheets(true); showToast('Đã xóa mã sản phẩm');
     }
 
-    function openSheetModal() {
-      document.getElementById('gsheet-url-input').value = localStorage.getItem(GSHEET_URL_KEY) || '';
-      document.getElementById('gsheet-feedback').classList.add('hidden');
-      const modal = document.getElementById('sheet-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeSheetModal() {
-      const modal = document.getElementById('sheet-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function updateSheetStatusDot() {
-      const dot = document.getElementById('sheet-status-dot');
-      const url = localStorage.getItem(GSHEET_URL_KEY);
-      if (url) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-      }
-    }
+    function openSheetModal() { document.getElementById('gsheet-url-input').value = localStorage.getItem(GSHEET_URL_KEY) || ''; document.getElementById('gsheet-feedback').classList.add('hidden'); const m = document.getElementById('sheet-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeSheetModal() { const m = document.getElementById('sheet-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function updateSheetStatusDot() { const dot = document.getElementById('sheet-status-dot'); dot.className = localStorage.getItem(GSHEET_URL_KEY) ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'w-2 h-2 rounded-full bg-amber-400'; }
 
     async function saveSheetUrlAndSync() {
       const url = document.getElementById('gsheet-url-input').value.trim();
-      if (!url) {
-        localStorage.removeItem(GSHEET_URL_KEY);
-        updateSheetStatusDot();
-        showSheetFeedback('Đã xóa liên kết Google Sheets (chỉ lưu trên trình duyệt).', false);
-        return;
-      }
-      localStorage.setItem(GSHEET_URL_KEY, url);
-      updateSheetStatusDot();
-      await syncToGoogleSheets(false);
+      if (!url) { localStorage.removeItem(GSHEET_URL_KEY); updateSheetStatusDot(); showSheetFeedback('Đã xóa liên kết Google Sheets.', false); return; }
+      localStorage.setItem(GSHEET_URL_KEY, url); updateSheetStatusDot(); await syncToGoogleSheets(false);
     }
 
     async function syncToGoogleSheets(silent = false) {
       const url = localStorage.getItem(GSHEET_URL_KEY);
       if (!url) return;
-
       const enriched = products.map(p => {
         const c = calculateMetrics(p);
-        return {
-          ...p,
-          netProfitPerOrder: Math.round(c.netProfitPerOrder),
-          m1: Math.round(c.milestones[0].profit),
-          m10: Math.round(c.milestones[1].profit),
-          m50: Math.round(c.milestones[2].profit),
-          m100: Math.round(c.milestones[3].profit),
-          m500: Math.round(c.milestones[4].profit),
-          m1000: Math.round(c.milestones[5].profit)
-        };
+        return { ...p, netProfitPerOrder: Math.round(c.netProfitPerOrder), m1: Math.round(c.milestones[0].profit), m10: Math.round(c.milestones[1].profit), m50: Math.round(c.milestones[2].profit), m100: Math.round(c.milestones[3].profit), m500: Math.round(c.milestones[4].profit), m1000: Math.round(c.milestones[5].profit) };
       });
-
       try {
-        await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'sync_all', products: enriched })
-        });
-        if (!silent) {
-          showSheetFeedback('Đã gửi lệnh đồng bộ ' + enriched.length + ' mã sản phẩm lên Google Sheets!', true);
-        }
-      } catch (err) {
-        if (!silent) {
-          showSheetFeedback('Lỗi kết nối: ' + err.message, false);
-        }
-      }
+        await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'sync_all', products: enriched }) });
+        if (!silent) showSheetFeedback('Đã gửi lệnh đồng bộ ' + enriched.length + ' mã sản phẩm lên Google Sheets!', true);
+      } catch (err) { if (!silent) showSheetFeedback('Lỗi kết nối: ' + err.message, false); }
     }
 
     async function pullFromGoogleSheets(silent = false) {
       const url = localStorage.getItem(GSHEET_URL_KEY) || document.getElementById('gsheet-url-input').value.trim();
       if (!url) return;
-
       try {
-        const res = await fetch(url);
-        const data = await res.json();
+        const res = await fetch(url); const data = await res.json();
         if (data.status === 'success' && Array.isArray(data.products) && data.products.length > 0) {
-          products = data.products;
-          saveToLocal();
-          renderAll();
-          if (!silent) {
-            showSheetFeedback('Đã tải ' + products.length + ' mã sản phẩm từ Google Sheets về!', true);
-          }
-        } else if (!silent) {
-          showSheetFeedback('Sheet đang trống hoặc chưa có dữ liệu.', false);
-        }
-      } catch (err) {
-        if (!silent) {
-          showSheetFeedback('Không tải được từ Sheet: ' + err.message, false);
-        }
-      }
+          products = data.products; saveToLocal(); renderAll();
+          if (!silent) showSheetFeedback('Đã tải ' + products.length + ' mã sản phẩm từ Google Sheets về!', true);
+        } else if (!silent) showSheetFeedback('Sheet đang trống hoặc chưa có dữ liệu.', false);
+      } catch (err) { if (!silent) showSheetFeedback('Không tải được từ Sheet: ' + err.message, false); }
     }
 
-    function showSheetFeedback(msg, ok) {
-      const el = document.getElementById('gsheet-feedback');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      el.className = `rounded-xl p-3 font-semibold ${ok ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-600 dark:text-rose-300'}`;
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
-    }
+    function showSheetFeedback(msg, ok) { const el = document.getElementById('gsheet-feedback'); el.textContent = msg; el.classList.remove('hidden'); el.className = `rounded-xl p-3 font-semibold ${ok ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-600 dark:text-rose-300'}`; }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800); }
 
     initApp();
   </script>
