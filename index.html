@@ -181,7 +181,7 @@
           <span id="sheet-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span class="hidden md:inline">Google Sheets</span>
           <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582 4 8 4s8-1.79 8-4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
           </svg>
         </button>
 
@@ -305,7 +305,7 @@
           </div>
           <div>
             <h3 class="text-base font-bold">Cột Mốc Lợi Nhuận Theo Số Đơn</h3>
-            <p id="ov-milestone-sub" class="text-xs text-[var(--text-muted)]">Tính trên doanh thu thực nhận sau tỉ lệ hoàn, VAT, phí ship và CPA hiện tại</p>
+            <p id="ov-milestone-sub" class="text-xs text-[var(--text-muted)]">Đơn OK mất Giá nhập + CPA + Ship 1 chiều + VAT (Giá bán × %VAT) • Đơn hoàn mất CPA + Ship 1 chiều</p>
           </div>
         </div>
         <!-- Thẻ tóm tắt riêng cho Số Đơn Target -->
@@ -356,7 +356,7 @@
   <!-- MODAL HỘP THOẠI: NHẬP THÔNG TIN SẢN PHẨM & CHI PHÍ                    -->
   <!-- ===================================================================== -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-md">
-    <div class="liquid-glass-strong w-full max-w-4xl rounded-[30px] p-5 sm:p-7 max-h-[92vh] overflow-y-auto relative animate-[fadeIn_0.2s_ease]">
+    <div class="liquid-glass-strong w-full max-w-4xl rounded-[30px] p-5 sm:p-7 max-h-[92vh] overflow-y-auto relative">
       
       <!-- Header Modal -->
       <div class="flex items-center justify-between pb-4 border-b border-slate-400/20">
@@ -460,7 +460,7 @@
           </div>
 
           <p class="text-[11px] text-[var(--text-muted)] mt-3 leading-relaxed">
-            * Công thức: Doanh thu thực = Giá bán × (1 - %Hoàn). Chi phí = Giá vốn × (1 - %Hoàn) + Phí Ship + CPA + VAT trên doanh thu thực.
+            * Đơn OK: mất Giá nhập + CPA + Ship 1 chiều + VAT (Giá bán × %VAT). Đơn hoàn: mất CPA + Ship 1 chiều (hoàn về free).
           </p>
         </div>
 
@@ -531,7 +531,6 @@
     let products = [];
     let currentSelectedId = null;
 
-    // Dữ liệu mẫu khởi tạo lần đầu
     const defaultProducts = [
       {
         id: 'sp-default-1',
@@ -561,7 +560,6 @@
       }
     ];
 
-    // Định dạng tiền tệ VNĐ
     function formatVND(num) {
       const rounded = Math.round(num || 0);
       return rounded.toLocaleString('vi-VN') + ' đ';
@@ -576,51 +574,51 @@
       return sign + Math.round(abs) + ' đ';
     }
 
-    // CÔNG THỨC TÍNH LỢI NHUẬN CHUẨN E-COMMERCE
-    // - Đơn thành công = 1 - (returnRate / 100)
-    // - Doanh thu thực thu / 1 đơn phát sinh = Giá bán * tỉ lệ thành công
-    // - Giá vốn thực mất / 1 đơn phát sinh = Giá nhập * tỉ lệ thành công (hàng hoàn nhập lại kho)
-    // - Thuế VAT = Doanh thu thực thu * (vatRate / 100)
-    // - Phí Ship & CPA tính trên 100% đơn phát sinh
+    // CÔNG THỨC TÁCH BẠCH ĐƠN THÀNH CÔNG & ĐƠN HOÀN:
+    // - Đơn OK: mất Giá nhập + CPA hiện tại + Phí ship (1 chiều) + VAT (Giá bán * %VAT)
+    // - Đơn hoàn: mất CPA hiện tại + Phí ship (1 chiều, hoàn về free)
     function calculateMetrics(p) {
       const sell = Number(p.sellPrice) || 0;
       const cost = Number(p.costPrice) || 0;
-      const maxCpa = Number(p.maxCpa) || 0;
-      const currCpa = Number(p.currentCpa) || 0;
+      const currentCpa = Number(p.currentCpa) || 0;
       const ship = Number(p.shipFee) || 0;
       const retRate = Math.min(Math.max(Number(p.returnRate) || 0, 0), 99) / 100;
-      const vatRate = Math.max(Number(p.vatRate) || 0, 0) / 100;
+      const vatRate = Math.max(Number(p.vatRate) ?? 8, 0) / 100;
       const targetOrders = Math.max(Number(p.targetOrders) || 1, 1);
 
       const successRate = 1 - retRate;
-      const effectiveRevenue = sell * successRate;
-      const effectiveCogs = cost * successRate;
-      const vatAmount = effectiveRevenue * vatRate;
+      const vatPerSuccessOrder = sell * vatRate;
 
-      // Lợi nhuận ròng trên mỗi đơn hàng phát sinh
-      const netProfitPerOrder = effectiveRevenue - effectiveCogs - ship - vatAmount - currCpa;
-      // CPA hòa vốn (mức CPA tối đa về lý thuyết để lãi = 0)
-      const breakevenCpa = effectiveRevenue - effectiveCogs - ship - vatAmount;
+      const profitPerSuccessOrder = sell - cost - currentCpa - ship - vatPerSuccessOrder;
+      const lossPerReturnOrder = -(currentCpa + ship);
+
+      const netProfitPerOrder = profitPerSuccessOrder * successRate + lossPerReturnOrder * retRate;
+      const effectiveRevenue = sell * successRate;
+      const breakevenCpa = effectiveRevenue - cost * successRate - ship - vatPerSuccessOrder * successRate;
       const marginPercent = effectiveRevenue > 0 ? (netProfitPerOrder / effectiveRevenue) * 100 : 0;
 
       return {
         effectiveRevenue,
-        effectiveCogs,
-        vatAmount,
+        vatAmount: vatPerSuccessOrder * successRate,
         netProfitPerOrder,
         breakevenCpa,
         marginPercent,
         targetOrders,
         targetProfit: netProfitPerOrder * targetOrders,
-        milestones: MILESTONES.map(m => ({
-          ...m,
-          profit: netProfitPerOrder * m.orders,
-          revenue: effectiveRevenue * m.orders
-        }))
+        milestones: MILESTONES.map(m => {
+          const okOrders = m.orders * successRate;
+          const rtOrders = m.orders * retRate;
+          return {
+            ...m,
+            okOrders,
+            rtOrders,
+            profit: okOrders * profitPerSuccessOrder + rtOrders * lossPerReturnOrder,
+            revenue: okOrders * sell
+          };
+        })
       };
     }
 
-    // KHỞI TẠO DỮ LIỆU
     function initApp() {
       initTheme();
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -642,7 +640,6 @@
       updateSheetStatusDot();
       renderAll();
 
-      // Tự động kéo dữ liệu mới nhất nếu đã cấu hình Google Sheets
       const sheetUrl = localStorage.getItem(GSHEET_URL_KEY);
       if (sheetUrl) {
         pullFromGoogleSheets(true);
@@ -653,7 +650,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
     }
 
-    // CHUYỂN TAB
     function switchTab(tab) {
       const ovView = document.getElementById('view-overview');
       const mgView = document.getElementById('view-manage');
@@ -679,7 +675,6 @@
       }
     }
 
-    // CHUYỂN SÁNG / TỐI
     function initTheme() {
       const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
       applyTheme(savedTheme);
@@ -717,7 +712,6 @@
       renderManageList();
     }
 
-    // RENDER TAB 1: TỔNG QUAN
     function renderOverview() {
       const select = document.getElementById('overview-product-select');
       const pillsWrap = document.getElementById('quick-product-pills');
@@ -763,7 +757,6 @@
         badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/25';
       }
 
-      // CPA
       document.getElementById('ov-cpa-curr').textContent = formatVND(product.currentCpa);
       document.getElementById('ov-cpa-max').textContent = formatVND(product.maxCpa);
       const cpaRatio = product.maxCpa > 0 ? Math.min((product.currentCpa / product.maxCpa) * 100, 100) : 100;
@@ -781,7 +774,6 @@
         cpaDiffEl.className = 'text-[11px] font-semibold text-rose-600 dark:text-rose-400 mt-1.5';
       }
 
-      // Lãi ròng / đơn
       const netEl = document.getElementById('ov-net-profit');
       netEl.textContent = (isProfit ? '+' : '') + formatVND(calc.netProfitPerOrder);
       netEl.className = `text-2xl font-extrabold tracking-tight ${isProfit ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
@@ -789,7 +781,6 @@
       document.getElementById('ov-margin').textContent = `Biên lãi: ${calc.marginPercent.toFixed(1)}%`;
       document.getElementById('ov-breakeven-cpa').textContent = `CPA hòa vốn: ${formatShortVND(calc.breakevenCpa)}`;
 
-      // Hoàn, Ship, VAT, Target
       document.getElementById('ov-return').textContent = product.returnRate + '%';
       document.getElementById('ov-ship').textContent = formatShortVND(product.shipFee);
       document.getElementById('ov-vat').textContent = product.vatRate + '%';
@@ -800,7 +791,6 @@
       targetProfitEl.textContent = (calc.targetProfit >= 0 ? '+' : '') + formatVND(calc.targetProfit);
       targetProfitEl.className = `text-sm font-extrabold ${calc.targetProfit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
 
-      // 6 Thẻ cột mốc
       const grid = document.getElementById('milestones-grid');
       grid.innerHTML = calc.milestones.map(m => {
         const positive = m.profit >= 0;
@@ -824,8 +814,8 @@
               </p>
             </div>
             <div class="mt-3 pt-2.5 border-t border-slate-400/15 flex items-center justify-between text-xs text-[var(--text-muted)]">
-              <span>Doanh thu thực: <strong class="text-[var(--text-primary)]">${formatShortVND(m.revenue)}</strong></span>
-              <span>Lãi/đơn: <strong>${formatShortVND(calc.netProfitPerOrder)}</strong></span>
+              <span>OK: <strong class="text-[var(--text-primary)]">${Number(m.okOrders.toFixed(1))}</strong> • Hoàn: <strong class="text-[var(--text-primary)]">${Number(m.rtOrders.toFixed(1))}</strong></span>
+              <span>DT: <strong>${formatShortVND(m.revenue)}</strong></span>
             </div>
           </div>
         `;
@@ -837,7 +827,6 @@
       renderOverview();
     }
 
-    // RENDER TAB 2: DANH SÁCH MÃ & NÚT "NHẬP THÔNG TIN"
     function renderManageList() {
       const container = document.getElementById('product-list-container');
       if (products.length === 0) {
@@ -868,7 +857,6 @@
                 <h3 class="text-sm font-bold mt-2">${p.name || 'Chưa nhập tên sản phẩm'}</h3>
               </div>
 
-              <!-- Nút Nhập Thông Tin ngay cạnh mã -->
               <div class="flex items-center gap-1.5 shrink-0">
                 <button onclick="openEditModal('${p.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-500 hover:opacity-95 shadow-md shadow-sky-500/20 active:scale-95 transition cursor-pointer">
                   Nhập Thông Tin
@@ -879,7 +867,6 @@
               </div>
             </div>
 
-            <!-- Tóm tắt nhanh các chỉ số đã nhập -->
             <div class="grid grid-cols-4 gap-2 pt-3 border-t border-slate-400/20 text-xs">
               <div>
                 <span class="text-[10px] text-[var(--text-muted)] block">Bán / Nhập</span>
@@ -896,7 +883,7 @@
               <div class="text-right">
                 <span class="text-[10px] text-[var(--text-muted)] block">Lãi 100 đơn</span>
                 <strong class="font-extrabold ${positive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
-                  ${formatShortVND(calc.netProfitPerOrder * 100)}
+                  ${formatShortVND(calc.milestones[3].profit)}
                 </strong>
               </div>
             </div>
@@ -905,7 +892,6 @@
       }).join('');
     }
 
-    // THÊM MÃ SẢN PHẨM MỚI
     function handleAddNewProduct() {
       const input = document.getElementById('quick-new-code');
       const rawCode = input.value.trim().toUpperCase();
@@ -930,11 +916,9 @@
       input.value = '';
       saveToLocal();
       renderAll();
-      // Mở ngay hộp thoại nhập thông tin cho mã vừa thêm
       openEditModal(newProd.id);
     }
 
-    // MỞ HỘP THOẠI NHẬP THÔNG TIN
     function openEditModal(id) {
       const p = products.find(item => item.id === id);
       if (!p) return;
@@ -1038,7 +1022,6 @@
       showToast('Đã xóa mã sản phẩm');
     }
 
-    // ĐỒNG BỘ GOOGLE SHEETS
     function openSheetModal() {
       document.getElementById('gsheet-url-input').value = localStorage.getItem(GSHEET_URL_KEY) || '';
       document.getElementById('gsheet-feedback').classList.add('hidden');
